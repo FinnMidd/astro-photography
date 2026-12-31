@@ -1,18 +1,29 @@
 {
-  "name": "astro-dashboard",
+  "name": "astro-photography",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.6",
-    "gsap": "^3.14.2",
-    "lucide-astro": "^0.556.0",
-    "tailwindcss": "^4.1.18"
+    "@lucide/astro": "^1.98.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "~7.4.1",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
+  },
+  "engines": {
+    "node": ">=22.22.0"
   }
 }

@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { Camera, MapPin, Calendar, ArrowLeft, Info } from "lucide-astro";
+import { Camera, MapPin, Calendar, ArrowLeft, Info } from "@lucide/astro";
 
 export async function getStaticPaths() {
     const photos = await getCollection("photos");
