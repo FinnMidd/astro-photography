@@ -140,10 +140,12 @@ const href = withBase(`photos/${id}/`);
             max-width: none;
         }
 
+        /* Grows past the screen when a short window cannot fit the text */
         .tall {
+            --height: max(calc(100svh - var(--header)), 34rem);
             display: grid;
             grid-template-columns: auto 1fr;
-            height: max(calc(100svh - var(--header)), 34rem);
+            min-height: var(--height);
         }
 
         .tall.text-first {
@@ -157,8 +159,8 @@ const href = withBase(`photos/${id}/`);
 
         .tall :global(img) {
             width: auto;
-            height: 100%;
-            min-height: 0;
+            height: var(--height);
+            min-height: 100%;
             max-width: 52vw;
             object-fit: cover;
         }
