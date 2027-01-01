@@ -3,16 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import ImageCard from "../components/ImageCard.astro";
 import { ChevronDown, Mail } from "@lucide/astro";
 
-import { getCollection } from "astro:content";
+import { getPhotos } from "../utils/photos";
 
-const photos = await getCollection("photos", ({ data }) => {
-	return import.meta.env.PROD ? data.status === "published" : true;
-});
-
-// Sort by publish date descending
-const sortedPhotos = photos.sort(
-	(a, b) => b.data.publish_date.getTime() - a.data.publish_date.getTime(),
-);
+const photos = await getPhotos();
 ---
 
 <Layout>
@@ -98,7 +91,7 @@ const sortedPhotos = photos.sort(
 				class="columns-1 md:columns-2 lg:columns-3 gap-6 md:gap-8"
 			>
 				{
-					sortedPhotos.map((photo) => (
+					photos.map((photo) => (
 						<ImageCard
 							src={photo.data.src}
 							alt={photo.data.alt || photo.data.title}

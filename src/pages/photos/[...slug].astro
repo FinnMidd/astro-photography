@@ -1,11 +1,12 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import { getPhotos } from "../../utils/photos";
 import { withBase } from "../../utils/url";
 import { Camera, MapPin, Calendar, ArrowLeft, Info } from "@lucide/astro";
 
 export async function getStaticPaths() {
-    const photos = await getCollection("photos");
+    const photos = await getPhotos();
     return photos.map((photo) => ({
         params: { slug: photo.id },
         props: { photo },
