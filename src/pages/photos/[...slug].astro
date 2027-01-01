@@ -57,7 +57,7 @@ const { data } = photo;
             <div class="flex flex-col gap-12">
                 <div>
                     <p
-                        class="text-xs uppercase tracking-[0.3em] text-accent mb-4"
+                        class="text-xs uppercase tracking-[0.3em] text-secondary mb-4"
                     >
                         {data.category}
                     </p>
@@ -80,7 +80,7 @@ const { data } = photo;
                     {
                         data.location && (
                             <div class="flex flex-col gap-2">
-                                <div class="flex items-center gap-2 text-secondary/50">
+                                <div class="flex items-center gap-2 text-secondary">
                                     <MapPin class="w-4 h-4" />
                                     <span class="text-[10px] uppercase tracking-widest">
                                         Location
@@ -93,7 +93,7 @@ const { data } = photo;
                     {
                         data.date_taken && (
                             <div class="flex flex-col gap-2">
-                                <div class="flex items-center gap-2 text-secondary/50">
+                                <div class="flex items-center gap-2 text-secondary">
                                     <Calendar class="w-4 h-4" />
                                     <span class="text-[10px] uppercase tracking-widest">
                                         Date Taken
@@ -115,7 +115,7 @@ const { data } = photo;
                     {
                         data.camera && (
                             <div class="flex flex-col gap-2">
-                                <div class="flex items-center gap-2 text-secondary/50">
+                                <div class="flex items-center gap-2 text-secondary">
                                     <Camera class="w-4 h-4" />
                                     <span class="text-[10px] uppercase tracking-widest">
                                         Camera
@@ -128,7 +128,7 @@ const { data } = photo;
                     {
                         data.lens && (
                             <div class="flex flex-col gap-2">
-                                <div class="flex items-center gap-2 text-secondary/50">
+                                <div class="flex items-center gap-2 text-secondary">
                                     <Info class="w-4 h-4" />
                                     <span class="text-[10px] uppercase tracking-widest">
                                         Lens
@@ -144,12 +144,12 @@ const { data } = photo;
                 {
                     data.settings && (
                         <div class="bg-bg p-8 rounded-sm">
-                            <h3 class="text-xs uppercase tracking-widest mb-6 text-secondary/50">
+                            <h2 class="text-xs uppercase tracking-widest mb-6 text-secondary">
                                 Technical Settings
-                            </h3>
-                            <div class="grid grid-cols-4 gap-4">
+                            </h2>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                                 <div class="text-center">
-                                    <p class="text-[10px] text-secondary/40 uppercase mb-1">
+                                    <p class="text-[10px] text-secondary uppercase mb-1">
                                         Aperture
                                     </p>
                                     <p class="font-medium">
@@ -157,7 +157,7 @@ const { data } = photo;
                                     </p>
                                 </div>
                                 <div class="text-center">
-                                    <p class="text-[10px] text-secondary/40 uppercase mb-1">
+                                    <p class="text-[10px] text-secondary uppercase mb-1">
                                         Shutter
                                     </p>
                                     <p class="font-medium">
@@ -165,7 +165,7 @@ const { data } = photo;
                                     </p>
                                 </div>
                                 <div class="text-center">
-                                    <p class="text-[10px] text-secondary/40 uppercase mb-1">
+                                    <p class="text-[10px] text-secondary uppercase mb-1">
                                         ISO
                                     </p>
                                     <p class="font-medium">
@@ -173,7 +173,7 @@ const { data } = photo;
                                     </p>
                                 </div>
                                 <div class="text-center">
-                                    <p class="text-[10px] text-secondary/40 uppercase mb-1">
+                                    <p class="text-[10px] text-secondary uppercase mb-1">
                                         Focal
                                     </p>
                                     <p class="font-medium">

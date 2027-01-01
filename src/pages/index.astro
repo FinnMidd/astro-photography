@@ -47,6 +47,7 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 
 		<a
 			href="#gallery"
+			aria-label="Scroll to gallery"
 			class="absolute bottom-12 left-1/2 -translate-x-1/2 motion-safe:animate-bounce opacity-50 hover:opacity-100 transition-opacity"
 		>
 			<ChevronDown class="w-8 h-8" />

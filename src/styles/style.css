@@ -11,6 +11,11 @@
 }
 
 @layer base {
+    :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
     body {
         background-color: var(--color-bg);
         color: var(--color-primary);
