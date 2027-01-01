@@ -129,7 +129,7 @@ const facts = [
                     <Arrow class="arrow" aria-hidden="true" />
                     <span>
                         {label}
-                        <strong>{photo.data.title}</strong>
+                        <strong><span>{photo.data.title}</span></strong>
                     </span>
                 </a>
             ))
@@ -203,6 +203,24 @@ const facts = [
         font-size: clamp(1.25rem, 3vw, 2.5rem);
         font-weight: 600;
         line-height: 1.1;
+    }
+
+    /* Draws in from the left and leaves to the right, like the menu links */
+    .neighbours strong span {
+        padding-bottom: 0.08em;
+        background: linear-gradient(currentColor, currentColor) right bottom / 0% 3px no-repeat;
+        transition: background-size 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .neighbours a:is(:hover, :focus-visible) strong span {
+        background-position: left bottom;
+        background-size: 100% 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .neighbours strong span {
+            transition: none;
+        }
     }
 
     .neighbours :global(.arrow) {
