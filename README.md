@@ -1,10 +1,10 @@
 # Ethereal Lens
 
+![Six screens from Ethereal Lens on desktop and mobile: the homepage, photo sections and pages in different colours, and the grid of all photographs](docs/screenshot.webp)
+
 A photography portfolio for a fictional studio, built with Astro and Tailwind CSS. Every photograph sets the colours of the page around it.
 
 **[View the live demo](https://finnmidd.github.io/astro-photography/)**
-
-![Ethereal Lens homepage, showing four photographs, each on a background colour taken from the photo](docs/screenshot.png)
 
 ## Features
 
