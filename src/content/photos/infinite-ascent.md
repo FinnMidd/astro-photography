@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1544269437-11b780a9d7d5?q=80&w=987&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1544269437-11b780a9d7d5?q=80&w=1920&fit=max"
 title: "Infinite Ascent"
 alt: "Staircase"
 category: "Architecture"

@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1605462858193-12b5e9c860f4?q=80&w=987&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1605462858193-12b5e9c860f4?q=80&w=1920&fit=max"
 title: "Summit Range"
 alt: "Mountain Peak"
 category: "Landscape"

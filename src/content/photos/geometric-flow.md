@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?q=80&w=2070&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?q=80&w=1920&fit=max"
 title: "Geometric Flow"
 alt: "Silver Architecture"
 category: "Architecture"

@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2232&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&fit=max"
 title: "Golden Hour"
 alt: "Field"
 category: "Landscape"

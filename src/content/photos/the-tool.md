@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1964&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1920&fit=max"
 title: "The Tool"
 alt: "Camera Detail"
 category: "Detail"

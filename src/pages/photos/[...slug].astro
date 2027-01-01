@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { getPhotos } from "../../utils/photos";
@@ -41,9 +42,13 @@ const { data } = photo;
                     class="absolute -inset-4 border border-accent -z-10 opacity-50"
                 >
                 </div>
-                <img
+                <Image
                     src={data.src}
                     alt={data.alt || data.title}
+                    inferSize
+                    priority
+                    widths={[480, 800, 1200, 1600]}
+                    sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, calc(100vw - 4rem)"
                     class="w-full h-auto object-cover shadow-2xl"
                 />
             </div>

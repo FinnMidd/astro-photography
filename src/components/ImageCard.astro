@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { withBase } from "../utils/url";
 
 interface Props {
@@ -17,9 +18,12 @@ const { src, alt, title, category, slug } = Astro.props;
     data-category={category}
     class="reveal-image relative group block [&[hidden]]:hidden overflow-hidden bg-accent break-inside-avoid mb-6 md:mb-8"
 >
-    <img
+    <Image
         src={src}
         alt={alt}
+        inferSize
+        widths={[400, 640, 960, 1280]}
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, calc(100vw - 4rem)"
         class="w-full h-auto transition-transform duration-700 ease-out group-hover:scale-105"
     />
     <div

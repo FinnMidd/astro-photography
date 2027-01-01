@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1948&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1920&fit=max"
 title: "Whispering Trees"
 alt: "Forest Mist"
 category: "Nature"

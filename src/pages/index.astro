@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import GalleryFilter from "../components/GalleryFilter.astro";
 import ImageCard from "../components/ImageCard.astro";
@@ -19,10 +20,13 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 			id="hero-bg"
 			class="absolute inset-0 z-0 scale-110 opacity-30 blur-2xl transition-transform duration-[3000ms]"
 		>
-			<img
-				src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop"
+			<Image
+				src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=960&fit=max"
+				width={960}
+				height={640}
+				priority
 				class="w-full h-full object-cover"
-				alt="Hero background"
+				alt=""
 			/>
 		</div>
 
@@ -100,9 +104,12 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 					class="absolute -inset-4 border border-accent -z-10 group-hover:inset-0 transition-all duration-700"
 				>
 				</div>
-				<img
-					src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1974&auto=format&fit=crop"
-					alt="Photographer"
+				<Image
+					src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1600&fit=max"
+					alt="Person taking a photo on a city street at dusk"
+					inferSize
+					widths={[480, 800, 1200]}
+					sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, calc(100vw - 4rem)"
 					class="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-1000"
 				/>
 			</div>

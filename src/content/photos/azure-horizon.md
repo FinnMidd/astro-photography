@@ -1,5 +1,5 @@
 ---
-src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2070&auto=format&fit=crop"
+src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1920&fit=max"
 title: "Azure Horizon"
 alt: "Coastal Sunrise"
 category: "Seascape"
