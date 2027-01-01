@@ -1,13 +1,12 @@
 ---
 src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1920&fit=max"
 title: "The Tool"
-alt: "Camera Detail"
+alt: "Camera and two lenses on a dark surface, seen from above"
 category: "Detail"
 publish_date: 2026-02-11
 status: "published"
-description: "A close-up study of the mechanical beauty of a vintage camera."
-location: "Studio"
-camera: "Macro Lens"
+description: "A camera and its lenses, picked out of the shadows by a single light."
+camera: "Canon EOS R5"
 lens: "90mm f/2.8 Macro"
 settings:
   f_stop: "f/5.6"

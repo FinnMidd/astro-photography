@@ -1,12 +1,12 @@
 ---
 src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1920&fit=max"
 title: "Azure Horizon"
-alt: "Coastal Sunrise"
-category: "Seascape"
+alt: "Rowing boat on a turquoise lake surrounded by mountains"
+category: "Landscape"
 publish_date: 2026-02-11
 status: "published"
-description: "The first light of day reflecting off the calm waters of a coastal bay."
-location: "Oregon Coast"
+description: "A lone rowing boat crossing the clear turquoise water of an alpine lake."
+location: "Lago di Braies, Italy"
 camera: "Sony A7R IV"
 lens: "16-35mm f/2.8"
 settings:
@@ -17,4 +17,4 @@ settings:
 date_taken: 2025-05-18
 ---
 
-The ocean at dawn is a place of profound peace. The horizon blends into the sky, creating a canvas of blue and gold.
+A small boat gives the scene its scale. The water shifts from emerald to deep blue, held in place by the pale rock of the Dolomites.

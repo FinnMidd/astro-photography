@@ -1,12 +1,12 @@
 ---
 src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&fit=max"
 title: "Alpine Silence"
-alt: "Mountain Landscape"
+alt: "River and granite cliffs in Yosemite Valley at dawn"
 category: "Landscape"
 publish_date: 2026-02-11
 status: "published"
-description: "A serene view of the mountains at dawn, capturing the stillness and majesty of the alpine landscape."
-location: "Swiss Alps"
+description: "Dawn light settling over the valley floor, with mist softening the cliffs beyond the river."
+location: "Yosemite Valley, California"
 camera: "Sony A7R IV"
 lens: "24-70mm f/2.8"
 settings:
@@ -16,8 +16,8 @@ settings:
   focal_length: "35mm"
 date_taken: 2025-10-15
 seo:
-  title: "Alpine Silence - Photography by Finn Middleton"
-  description: "Breathtaking landscape photography of the Swiss Alps."
+  title: "Alpine Silence | Landscape Photography | Ethereal Lens"
+  description: "Dawn in Yosemite Valley, with mist, still water and granite cliffs."
 ---
 
-The silence of the mountains is unlike any other. Standing at the peak as the sun begins to rise, you feel a deep connection to the Earth. The air is crisp, and the only sound is the gentle whistle of the wind.
+The valley is at its quietest just before sunrise. Mist sits in the trees, the river slows the eye, and the cliffs fade into soft layers of blue.

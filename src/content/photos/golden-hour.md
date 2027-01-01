@@ -1,12 +1,11 @@
 ---
 src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&fit=max"
 title: "Golden Hour"
-alt: "Field"
+alt: "Sun setting over a golden field of crops"
 category: "Landscape"
 publish_date: 2026-02-11
 status: "published"
-description: "The warm, golden light of the setting sun illuminating a wide field."
-location: "Tuscany, Italy"
+description: "The warm light of the setting sun raking across a wide open field."
 camera: "Sony A7R IV"
 lens: "70-200mm f/2.8"
 settings:
@@ -17,4 +16,4 @@ settings:
 date_taken: 2025-06-25
 ---
 
-The light in Tuscany is legendary. During the golden hour, everything is transformed into a dreamscape of warm tones and long shadows.
+For a few minutes each evening, everything turns to gold. Low light picks out the texture of the field and stretches the shadows towards the camera.

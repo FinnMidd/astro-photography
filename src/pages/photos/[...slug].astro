@@ -106,6 +106,7 @@ const { data } = photo;
                                     {data.date_taken.toLocaleDateString(
                                         "en-US",
                                         {
+                                            timeZone: "UTC",
                                             year: "numeric",
                                             month: "long",
                                             day: "numeric",
@@ -187,6 +188,16 @@ const { data } = photo;
                         </div>
                     )
                 }
+
+                <p class="text-sm text-secondary">
+                    Photo{data.photographer && ` by ${data.photographer}`} from
+                    {" "}
+                    <a
+                        href="https://unsplash.com"
+                        class="underline underline-offset-4 hover:text-primary"
+                        >Unsplash</a
+                    >. The camera details and date are sample data.
+                </p>
 
                 <!-- Story -->
                 <div

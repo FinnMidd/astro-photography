@@ -9,6 +9,7 @@ const photos = defineCollection({
         title: z.string(),
         alt: z.string().optional(),
         category: z.string(),
+        photographer: z.string().optional(),
         description: z.string().optional(),
         location: z.string().optional(),
         camera: z.string().optional(),

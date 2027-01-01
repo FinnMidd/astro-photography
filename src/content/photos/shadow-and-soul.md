@@ -1,12 +1,11 @@
 ---
 src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1920&fit=max"
 title: "Shadow & Soul"
-alt: "Studio Portrait"
+alt: "Studio portrait of a person in a dark top under blue and violet light"
 category: "Portrait"
 publish_date: 2026-02-11
 status: "published"
-description: "A dramatic studio portrait exploring the textures of skin and the depth of human expression."
-location: "Portland, OR"
+description: "A studio portrait shaped by cool, coloured light and a direct gaze."
 camera: "Sony A7R IV"
 lens: "85mm f/1.4"
 settings:
@@ -17,4 +16,4 @@ settings:
 date_taken: 2025-07-10
 ---
 
-Photography is a way of lookin. This portrait is an attempt to capture something deeper than just a likeness—a moment of vulnerability and strength.
+Photography is a way of looking. This portrait strips away the setting so that light, colour and expression have to do all of the work.

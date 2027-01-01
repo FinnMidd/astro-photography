@@ -1,12 +1,11 @@
 ---
 src: "https://images.unsplash.com/photo-1544269437-11b780a9d7d5?q=80&w=1920&fit=max"
 title: "Infinite Ascent"
-alt: "Staircase"
+alt: "Curved orange staircase with a white balustrade against a blue sky"
 category: "Architecture"
 publish_date: 2026-02-11
 status: "published"
-description: "A vertical perspective of a spiral staircase, creating a sense of infinite movement."
-location: "Vatican City"
+description: "A sweeping staircase climbing out of frame, set against an open sky."
 camera: "Sony A7R IV"
 lens: "16-35mm f/2.8"
 settings:
@@ -17,4 +16,4 @@ settings:
 date_taken: 2025-09-05
 ---
 
-Looking up or looking down, the spiral staircase is a classic subject that never fails to fascinate. It represents a journey, a climb, and the repetitive beauty of human creation.
+Two colours and one curve. With no beginning or end in view, the staircase becomes a study in movement instead of a route to somewhere.
