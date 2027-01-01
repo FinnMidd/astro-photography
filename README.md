@@ -19,7 +19,7 @@ A photography portfolio for a fictional studio, built with Astro and Tailwind CS
 
 ## Technical decisions
 
-- **Static first.** Astro renders every page to HTML. JavaScript only recolours the header and picks the photo to animate, and everything else works without it.
+- **Static first.** Astro renders every page to HTML. JavaScript only recolours the header, leaves the trail of photos in the footer and picks the photo to animate, and everything else works without it.
 - **Motion in CSS.** Photos grow into their own pages with cross-document view transitions. Browsers without support load the page as usual.
 - **Checked colours.** Each photo sets a `ground` and an `ink` colour in its frontmatter. The build fails if their contrast ratio is below 4.5.
 - **Typed content.** Photos live in `src/content/photos` and are checked against the schema in `src/content.config.ts`. Invalid frontmatter fails the build, and drafts only appear in development.

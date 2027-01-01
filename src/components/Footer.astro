@@ -1,10 +1,22 @@
+---
+import { Image } from "astro:assets";
+import { getPhotos, getSize } from "../utils/photos";
+
+const photos = await Promise.all(
+    (await getPhotos()).map(async (photo) => ({
+        src: photo.data.src,
+        ...(await getSize(photo)),
+    })),
+);
+---
+
 <footer
     id="about"
     data-tint
     style="--ground: #161616; --ink: #ffffff"
-    class="bg-(--ground) text-(--ink) px-(--gutter) py-16 md:py-24 grid gap-10 md:grid-cols-[2fr_1fr] md:gap-20"
+    class="relative isolate overflow-clip bg-(--ground) text-(--ink) px-(--gutter) pt-16 md:pt-24 grid gap-10 md:grid-cols-[2fr_1fr] md:gap-20"
 >
-    <div class="max-w-[38rem]">
+    <div class="relative z-2 max-w-[38rem]">
         <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
             About
         </h2>
@@ -14,7 +26,7 @@
             based on the photograph itself.
         </p>
     </div>
-    <div class="flex flex-col gap-4 md:justify-end">
+    <div class="relative z-2 flex flex-col gap-4 md:justify-end">
         <p>
             Designed and built by <a
                 href="https://github.com/FinnMidd"
@@ -34,4 +46,111 @@
         </p>
         <p>© {new Date().getFullYear()} Finn Middleton</p>
     </div>
+
+    {/* Decorative: the name is already in the header */}
+    <div class="wordmark md:col-span-2" aria-hidden="true">
+        Ethereal Lens
+    </div>
+
+    {/* Left along the pointer's path over the name, above it but under the text */}
+    <div class="trail" aria-hidden="true">
+        {
+            photos.map(({ src, width, height, tall }) => (
+                <Image
+                    src={src}
+                    alt=""
+                    width={480}
+                    height={Math.round((480 * height) / width)}
+                    class:list={{ tall }}
+                />
+            ))
+        }
+    </div>
 </footer>
+
+<style>
+    /* Fills the width of the page and stands on its bottom edge */
+    .wordmark {
+        min-width: 0;
+        /* Cuts just above the baseline, so no gap shows under the letters */
+        height: 0.825em;
+        overflow-y: clip;
+        /* Lines the E up with the text above, past the space built into the letter */
+        margin-left: -0.048em;
+        /* The footer colour itself, mixed with a little white */
+        color: color-mix(in srgb, var(--ground), white 7%);
+        font-size: calc((100vw - 2 * var(--gutter)) / 4.1);
+        font-stretch: 62%;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        white-space: nowrap;
+        user-select: none;
+    }
+
+    /* Not displayed, so never downloaded, on touch screens or with reduced motion */
+    .trail {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .trail {
+            display: block;
+        }
+    }
+
+    .trail :global(img) {
+        position: absolute;
+        width: 16vw;
+        height: auto;
+        opacity: 0;
+        translate: -50% -50%;
+    }
+
+    .trail :global(img.tall) {
+        width: 10.5vw;
+    }
+</style>
+
+<script>
+    const wordmark = document.querySelector<HTMLElement>(".wordmark");
+    const trail = document.querySelector<HTMLElement>(".trail");
+
+    if (wordmark && trail) {
+        const photos = [...trail.querySelectorAll("img")];
+        let count = 0;
+        let last: { x: number; y: number } | undefined;
+
+        wordmark.addEventListener("pointerleave", () => (last = undefined));
+
+        wordmark.addEventListener("pointermove", ({ clientX: x, clientY: y, pointerType }) => {
+            if (pointerType === "touch") return;
+            // The next photo waits until the pointer has travelled far enough
+            if (last && Math.hypot(x - last.x, y - last.y) < innerWidth * 0.055) return;
+
+            const photo = photos[count % photos.length];
+            if (!photo.complete || !photo.offsetParent) return;
+            last = { x, y };
+
+            const { left, top } = trail.getBoundingClientRect();
+            photo.style.left = `${x - left}px`;
+            photo.style.top = `${y - top}px`;
+            photo.style.zIndex = String(++count);
+
+            photo.getAnimations().forEach((animation) => animation.cancel());
+            photo.animate(
+                [
+                    { opacity: 0, scale: 0.85, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+                    { opacity: 1, scale: 1, offset: 0.2 },
+                    { opacity: 1, scale: 1, offset: 0.55, easing: "ease-in" },
+                    { opacity: 0, scale: 0.95 },
+                ],
+                1200,
+            );
+        });
+    }
+</script>
