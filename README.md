@@ -1,23 +1,27 @@
 # Ethereal Lens
 
-A photography portfolio for a fictional studio, built with Astro, Tailwind CSS and GSAP.
+A photography portfolio for a fictional studio, built with Astro and Tailwind CSS. Every photograph sets the colours of the page around it.
 
 **[View the live demo](https://finnmidd.github.io/astro-photography/)**
 
-![Ethereal Lens homepage, showing the hero and photo gallery](docs/screenshot.png)
+![Ethereal Lens homepage, showing four photographs, each on a background colour taken from the photo](docs/screenshot.png)
 
 ## Features
 
-- Filterable gallery, with categories generated from the content
+- Featured photos shown near full screen, each in colours based on the photo
+- Titles that are expanded for wide photos and condensed for tall ones
+- A grid of every photo, with previous and next links between them
+- A header that stays visible and matches the section beneath it
 - A page for each photo, built from Markdown with a validated schema
 - Responsive WebP images, resized at build time
-- Accessible mobile menu, visible focus states and reduced-motion support
+- Visible focus states and reduced-motion support
 - Per-page metadata and link previews
 
 ## Technical decisions
 
-- **Static first.** Astro renders every page to HTML. JavaScript is only used for the menu, filters and scroll animations, and the content is readable without it.
-- **CSS for the hero, GSAP for scroll.** The hero entrance is a CSS animation, so the first thing visitors see never waits for a script or image. GSAP handles the scroll-linked effects.
+- **Static first.** Astro renders every page to HTML. JavaScript only recolours the header and picks the photo to animate, and everything else works without it.
+- **Motion in CSS.** Photos grow into their own pages with cross-document view transitions. Browsers without support load the page as usual.
+- **Checked colours.** Each photo sets a `ground` and an `ink` colour in its frontmatter. The build fails if their contrast ratio is below 4.5.
 - **Typed content.** Photos live in `src/content/photos` and are checked against the schema in `src/content.config.ts`. Invalid frontmatter fails the build, and drafts only appear in development.
 - **Base path in one place.** The site is served from a subdirectory on GitHub Pages, so internal links go through the `withBase` helper in `src/utils/url.ts`.
 
