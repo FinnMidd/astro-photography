@@ -1,9 +1,17 @@
 ---
-import { Camera } from "@lucide/astro";
+import { Camera, Menu, X } from "@lucide/astro";
 import { withBase } from "../utils/url";
+
+const links = [
+    { label: "Home", href: withBase() },
+    { label: "Gallery", href: withBase("#gallery") },
+    { label: "About", href: withBase("#about") },
+    { label: "Contact", href: withBase("#contact") },
+];
 ---
 
 <nav
+    aria-label="Main"
     class="fixed top-0 left-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-accent/30 py-6 px-8 md:px-16 flex justify-between items-center"
 >
     <a href={withBase()} class="flex items-center gap-2 group">
@@ -16,17 +24,67 @@ import { withBase } from "../utils/url";
     </a>
 
     <div class="hidden md:flex items-center gap-12">
-        <a href={withBase()} class="nav-link">Home</a>
-        <a href={withBase("#gallery")} class="nav-link">Gallery</a>
-        <a href={withBase("#about")} class="nav-link">About</a>
-        <a href={withBase("#contact")} class="nav-link">Contact</a>
+        {links.map(({ label, href }) => <a href={href} class="nav-link">{label}</a>)}
     </div>
 
-    <div class="md:hidden">
-        <!-- Mobile Menu Button - could be expanded later -->
-        <button class="p-2">
-            <div class="w-6 h-0.5 bg-primary mb-1.5"></div>
-            <div class="w-4 h-0.5 bg-primary"></div>
-        </button>
+    <button
+        id="menu-toggle"
+        type="button"
+        class="group md:hidden p-2 -mr-2 cursor-pointer"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+    >
+        <Menu class="w-6 h-6 group-aria-expanded:hidden" />
+        <X class="w-6 h-6 hidden group-aria-expanded:block" />
+    </button>
+
+    <div
+        id="mobile-menu"
+        hidden
+        class="md:hidden absolute top-full left-0 w-full bg-bg border-b border-accent px-8 py-4 shadow-lg"
+    >
+        {
+            links.map(({ label, href }) => (
+                <a
+                    href={href}
+                    class="block py-4 text-sm uppercase tracking-widest text-secondary hover:text-primary"
+                >
+                    {label}
+                </a>
+            ))
+        }
     </div>
 </nav>
+
+<script>
+    const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+    const menu = document.querySelector<HTMLElement>("#mobile-menu");
+
+    if (toggle && menu) {
+        const setOpen = (open: boolean) => {
+            toggle.setAttribute("aria-expanded", String(open));
+            menu.hidden = !open;
+        };
+
+        toggle.addEventListener("click", () => setOpen(menu.hidden));
+
+        menu.addEventListener("click", (event) => {
+            if ((event.target as Element).closest("a")) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !menu.hidden) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            const target = event.target as Node;
+            if (!menu.contains(target) && !toggle.contains(target)) {
+                setOpen(false);
+            }
+        });
+    }
+</script>
