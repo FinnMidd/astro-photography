@@ -1,45 +1,52 @@
-# Modern Photography Portfolio Template
+# Ethereal Lens
 
-A high-performance, aesthetically pleasing photography portfolio template built with **Astro**, **Tailwind CSS**, and **GSAP**. This project is designed as a sophisticated playground for web development practice, showcasing the synergy between high-end visual content and modern frontend engineering.
+A photography portfolio for a fictional studio, built with Astro, Tailwind CSS and GSAP.
 
-## 🛠️ Tech Stack
+**[View the live demo](https://finnmidd.github.io/astro-photography/)**
 
-- **Framework**: [Astro](https://astro.build/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **Animations**: [GSAP](https://greensock.com/gsap/) (GreenSock Animation Platform)
-- **Icons**: [Lucide Astro](https://lucide.dev/)
-- **Fonts**: [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) & [Inter](https://fonts.google.com/specimen/Inter)
+![Ethereal Lens homepage, showing the hero and photo gallery](docs/screenshot.png)
 
-## 🚀 Getting Started
+## Features
 
-### Prerequisites
+- Filterable gallery, with categories generated from the content
+- A page for each photo, built from Markdown with a validated schema
+- Responsive WebP images, resized at build time
+- Accessible mobile menu, visible focus states and reduced-motion support
+- Per-page metadata and link previews
 
-Ensure you have [Node.js](https://nodejs.org/) installed on your machine.
+## Technical decisions
 
-### Installation
+- **Static first.** Astro renders every page to HTML. JavaScript is only used for the menu, filters and scroll animations, and the content is readable without it.
+- **CSS for the hero, GSAP for scroll.** The hero entrance is a CSS animation, so the first thing visitors see never waits for a script or image. GSAP handles the scroll-linked effects.
+- **Typed content.** Photos live in `src/content/photos` and are checked against the schema in `src/content.config.ts`. Invalid frontmatter fails the build, and drafts only appear in development.
+- **Base path in one place.** The site is served from a subdirectory on GitHub Pages, so internal links go through the `withBase` helper in `src/utils/url.ts`.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/FinnMidd/astro-photography.git
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Getting started
 
-### Deployment
+Requires [Node.js](https://nodejs.org/) 22.22 or later.
 
-This project is configured to deploy automatically to GitHub Pages via the `.github/workflows/deploy.yml` workflow when changes are pushed to the `main` branch.
+```bash
+git clone https://github.com/FinnMidd/astro-photography.git
+cd astro-photography
+npm install
+npm run dev
+```
 
-Ensure the `site` and `base` properties in `astro.config.mjs` match your GitHub environment.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run check` | Type check the project |
+| `npm run build` | Build the site to `dist/` |
+| `npm run preview` | Preview the built site |
 
----
-Developed as a practice project to explore the boundaries of modern web aesthetics and performance.
+The build downloads images from Unsplash, so it needs an internet connection.
 
-## 📸 Image Disclaimer
+## Deployment
 
-> **Important Note**: All photographs displayed in this template are curated from public sources (Unsplash) for demonstration purposes only. These images are **not** the work of the developer. This project is a technical showcase of web development skills and design implementation, using high-quality public assets to illustrate the potential of the layout.
+Pushing to `main` type checks, builds and deploys the site to GitHub Pages. To deploy a fork, change `site` and `base` in `astro.config.mjs`.
+
+## Credits and licence
+
+The photographs come from [Unsplash](https://unsplash.com) and are not my work. Camera details and dates are sample data.
+
+The code is available under the [MIT licence](LICENSE), which does not cover the photographs.
