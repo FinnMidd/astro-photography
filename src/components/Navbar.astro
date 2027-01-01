@@ -1,5 +1,5 @@
 ---
-import { Camera, Menu, X } from "@lucide/astro";
+import { ArrowUpRight, Camera } from "@lucide/astro";
 import { withBase } from "../utils/url";
 
 const links = [
@@ -12,11 +12,12 @@ const links = [
 
 <nav
     aria-label="Main"
-    class="fixed top-0 left-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-accent/30 py-6 px-8 md:px-16 flex justify-between items-center"
+    id="site-nav"
+    class="group/nav fixed top-0 left-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-accent/30 py-6 px-8 md:px-16 flex justify-between items-center transition-colors duration-500 data-open:text-bg data-open:border-transparent"
 >
     <a href={withBase()} class="flex items-center gap-2 group">
         <Camera
-            class="w-6 h-6 text-primary group-hover:rotate-12 transition-transform duration-500"
+            class="w-6 h-6 group-hover:rotate-12 transition-transform duration-500"
         />
         <span class="font-serif text-xl tracking-tight">
             Ethereal <span class="font-thin italic">Lens</span>
@@ -30,61 +31,129 @@ const links = [
     <button
         id="menu-toggle"
         type="button"
-        class="group md:hidden p-2 -mr-2 cursor-pointer"
+        class="md:hidden relative w-10 h-10 -mr-2 cursor-pointer"
         aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
     >
-        <Menu class="w-6 h-6 group-aria-expanded:hidden" />
-        <X class="w-6 h-6 hidden group-aria-expanded:block" />
+        <span
+            class="absolute left-2 top-[15px] h-0.5 w-6 bg-current transition-transform duration-500 group-data-open/nav:translate-y-1 group-data-open/nav:rotate-45"
+        ></span>
+        <span
+            class="absolute left-2 top-[23px] h-0.5 w-4 bg-current transition-all duration-500 group-data-open/nav:w-6 group-data-open/nav:-translate-y-1 group-data-open/nav:-rotate-45"
+        ></span>
     </button>
 
+    <!-- Sits behind the logo and toggle, which stay visible while it is open -->
     <div
         id="mobile-menu"
-        hidden
-        class="md:hidden absolute top-full left-0 w-full bg-bg border-b border-accent px-8 py-4 shadow-lg"
+        class="mobile-menu md:hidden absolute top-0 left-0 -z-10 w-full h-dvh overflow-y-auto bg-primary text-bg flex flex-col justify-between gap-12 px-8 pt-32 pb-10"
     >
-        {
-            links.map(({ label, href }) => (
-                <a
-                    href={href}
-                    class="block py-4 text-sm uppercase tracking-widest text-secondary hover:text-primary"
-                >
-                    {label}
-                </a>
-            ))
-        }
+        <ul class="my-auto">
+            {
+                links.map(({ label, href }, i) => (
+                    <li class="border-b border-bg/15 overflow-hidden">
+                        <a
+                            href={href}
+                            style={`--i: ${i}`}
+                            class="menu-item group/link flex items-center justify-between py-5 font-serif text-5xl tracking-tight"
+                        >
+                            <span class="transition-transform duration-500 group-hover/link:translate-x-2 group-active/link:italic">
+                                {label}
+                            </span>
+                            <ArrowUpRight class="w-6 h-6 text-bg/60 transition-transform duration-500 group-hover/link:rotate-45" />
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <p
+            style={`--i: ${links.length}`}
+            class="menu-item text-xs uppercase tracking-[0.3em] text-bg/60"
+        >
+            Capturing Moments in Between
+        </p>
     </div>
 </nav>
 
+<style>
+    .mobile-menu {
+        visibility: hidden;
+        clip-path: inset(0 0 100% 0);
+        transition:
+            clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+            visibility 0s 0.7s;
+    }
+
+    .menu-item {
+        opacity: 0;
+        transform: translateY(100%);
+        transition:
+            opacity 0.3s,
+            transform 0.3s;
+    }
+
+    /* The rows clip overflow, so draw the focus ring inside the link */
+    .menu-item:focus-visible {
+        outline-offset: -2px;
+    }
+
+    [data-open] .mobile-menu {
+        visibility: visible;
+        clip-path: inset(0);
+        transition-delay: 0s;
+    }
+
+    /* Links rise into place one after another once the panel is moving */
+    [data-open] .menu-item {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 0.8s,
+            transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(0.25s + var(--i) * 0.07s);
+    }
+</style>
+
 <script>
+    const nav = document.querySelector<HTMLElement>("#site-nav");
     const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
     const menu = document.querySelector<HTMLElement>("#mobile-menu");
 
-    if (toggle && menu) {
+    if (nav && toggle && menu) {
+        const isOpen = () => nav.hasAttribute("data-open");
+
         const setOpen = (open: boolean) => {
+            nav.toggleAttribute("data-open", open);
             toggle.setAttribute("aria-expanded", String(open));
-            menu.hidden = !open;
+            document.documentElement.style.overflow = open ? "hidden" : "";
+
+            // Keep keyboard and screen reader focus inside the open menu
+            for (const element of document.querySelectorAll<HTMLElement>(
+                "main, footer",
+            )) {
+                element.inert = open;
+            }
         };
 
-        toggle.addEventListener("click", () => setOpen(menu.hidden));
+        toggle.addEventListener("click", () => setOpen(!isOpen()));
 
-        menu.addEventListener("click", (event) => {
-            if ((event.target as Element).closest("a")) setOpen(false);
+        nav.addEventListener("click", (event) => {
+            if (isOpen() && (event.target as Element).closest("a")) {
+                setOpen(false);
+            }
         });
 
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !menu.hidden) {
+            if (event.key === "Escape" && isOpen()) {
                 setOpen(false);
                 toggle.focus();
             }
         });
 
-        document.addEventListener("click", (event) => {
-            const target = event.target as Node;
-            if (!menu.contains(target) && !toggle.contains(target)) {
-                setOpen(false);
-            }
-        });
+        window.matchMedia("(min-width: 48rem)").addEventListener("change", () =>
+            setOpen(false),
+        );
     }
 </script>
