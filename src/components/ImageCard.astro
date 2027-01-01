@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/url";
+
 interface Props {
     src: string;
     alt: string;
@@ -12,7 +14,7 @@ const { src, alt, title, category, slug, span = "col-span-1" } = Astro.props;
 ---
 
 <a
-    href={`/astro-photography/photos/${slug}`}
+    href={withBase(`photos/${slug}/`)}
     class={`reveal-image relative group block overflow-hidden bg-accent break-inside-avoid mb-6 md:mb-8`}
 >
     <img

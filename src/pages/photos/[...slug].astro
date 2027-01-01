@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import { withBase } from "../../utils/url";
 import { Camera, MapPin, Calendar, ArrowLeft, Info } from "@lucide/astro";
 
 export async function getStaticPaths() {
@@ -23,7 +24,7 @@ const { data } = photo;
     <div class="max-w-7xl mx-auto">
         <!-- Back Button -->
         <a
-            href="/astro-photography/#gallery"
+            href={withBase("#gallery")}
             class="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors mb-12 group"
         >
             <ArrowLeft
