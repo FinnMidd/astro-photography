@@ -20,7 +20,10 @@ const { data } = photo;
 ---
 
 <Layout
-    title={`${data.title} - Ethereal Lens`}
+    title={data.seo?.title ?? `${data.title} | Ethereal Lens`}
+    description={data.seo?.description ?? data.description}
+    image={data.src}
+    imageAlt={data.alt ?? data.title}
     mainClass="pt-32 pb-24 px-8 md:px-16 bg-white min-h-screen"
 >
     <div class="max-w-7xl mx-auto">

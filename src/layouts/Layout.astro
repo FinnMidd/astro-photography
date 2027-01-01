@@ -7,20 +7,33 @@ import Header from "../components/Header.astro";
 interface Props {
 	title?: string;
 	description?: string;
+	image?: string;
+	imageAlt?: string;
 	mainClass?: string;
 }
 
 const {
-	title = "Minimalist Photography | Portfolio",
+	title = "Ethereal Lens | Photography Portfolio",
 	description = "A modern, sleek photography portfolio showcasing minimalistic and clean visual stories.",
+	image = "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+	imageAlt = "River and cliffs in Yosemite Valley at dawn",
 	mainClass = "",
 } = Astro.props;
+
+// Unsplash crops the image to the size link previews expect
+const socialImage = new URL(image);
+socialImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
 ---
 
 <!doctype html>
 <html lang="en" class="motion-safe:scroll-smooth">
 	<head>
-		<Header title={title} description={description} />
+		<Header
+			title={title}
+			description={description}
+			image={socialImage.href}
+			imageAlt={imageAlt}
+		/>
 	</head>
 	<body class="selection:bg-primary selection:text-bg">
 		<Navbar />

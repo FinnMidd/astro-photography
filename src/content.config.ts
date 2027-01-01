@@ -25,7 +25,6 @@ const photos = defineCollection({
         seo: z.object({
             title: z.string().optional(),
             description: z.string().optional(),
-            keywords: z.array(z.string()).optional(),
         }).optional(),
     }),
 });
