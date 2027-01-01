@@ -18,7 +18,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth">
 	<head>
 		<Header title={title} description={description} />
 	</head>
@@ -29,6 +29,10 @@ const {
 		</main>
 
 		<Footer />
+
+		<script>
+			import "../scripts/animations";
+		</script>
 	</body>
 </html>
 

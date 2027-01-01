@@ -17,8 +17,7 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 		class="h-screen flex flex-col items-center justify-center relative px-8 overflow-hidden"
 	>
 		<div
-			id="hero-bg"
-			class="absolute inset-0 z-0 scale-110 opacity-30 blur-2xl transition-transform duration-[3000ms]"
+			class="hero-bg absolute inset-0 z-0 opacity-15 blur-2xl"
 		>
 			<Image
 				src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=960&fit=max"
@@ -31,26 +30,24 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 		</div>
 
 		<div class="relative z-10 text-center max-w-4xl">
-			<h2
-				id="hero-sub"
-				class="uppercase tracking-[0.3em] text-xs mb-6 text-secondary opacity-0 translate-y-4"
+			<p
+				class="fade-up uppercase tracking-[0.3em] text-xs mb-6 text-secondary"
 			>
 				Capturing Moments in Between
-			</h2>
+			</p>
 			<h1
-				id="hero-title"
-				class="font-serif text-6xl md:text-9xl mb-8 leading-tight opacity-0 translate-y-8"
+				class="font-serif text-6xl md:text-9xl mb-8 leading-tight fade-up [animation-delay:200ms]"
 			>
 				Ethereal <br /> Aesthetics
 			</h1>
-			<div id="hero-btn" class="opacity-0 translate-y-4">
+			<div class="fade-up [animation-delay:400ms]">
 				<a href="#gallery" class="btn-minimal">View Portfolio</a>
 			</div>
 		</div>
 
 		<a
 			href="#gallery"
-			class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity"
+			class="absolute bottom-12 left-1/2 -translate-x-1/2 motion-safe:animate-bounce opacity-50 hover:opacity-100 transition-opacity"
 		>
 			<ChevronDown class="w-8 h-8" />
 		</a>
@@ -104,14 +101,19 @@ const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 					class="absolute -inset-4 border border-accent -z-10 group-hover:inset-0 transition-all duration-700"
 				>
 				</div>
-				<Image
-					src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1600&fit=max"
-					alt="Person taking a photo on a city street at dusk"
-					inferSize
-					widths={[480, 800, 1200]}
-					sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, calc(100vw - 4rem)"
-					class="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-				/>
+				<div
+					class="h-[600px] overflow-hidden grayscale hover:grayscale-0 transition-[filter] duration-1000"
+				>
+					<Image
+						src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1600&fit=max"
+						alt="Person taking a photo on a city street at dusk"
+						inferSize
+						widths={[480, 800, 1200]}
+						sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, calc(100vw - 4rem)"
+						class="w-full h-[calc(100%+50px)] max-w-none object-cover"
+						data-parallax
+					/>
+				</div>
 			</div>
 			<div>
 				<h2 class="font-serif text-4xl md:text-5xl mb-8">
