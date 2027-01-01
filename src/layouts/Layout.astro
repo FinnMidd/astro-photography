@@ -4,11 +4,12 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { colorStyle, type Photo } from "../utils/photos";
+import { withBase } from "../utils/url";
 
 interface Props {
 	title?: string;
 	description?: string;
-	/** Supplies the page colours and the link preview image */
+	/** Supplies the page colours and, except on the homepage, the link preview image */
 	photo: Photo;
 	isHome?: boolean;
 }
@@ -20,9 +21,17 @@ const {
 	isHome = false,
 } = Astro.props;
 
-// Unsplash crops the image to the size link previews expect
-const socialImage = new URL(photo.data.src);
-socialImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
+// The homepage shares a picture of the site, and each photo page shares its photo.
+// Unsplash crops the photo to the size link previews expect.
+const photoImage = new URL(photo.data.src);
+photoImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
+
+const social = isHome
+	? {
+			image: new URL(withBase("social.jpg"), Astro.site).href,
+			alt: "Seven screens from Ethereal Lens on desktop and mobile, each in colours based on its photo",
+		}
+	: { image: photoImage.href, alt: photo.data.alt ?? photo.data.title };
 ---
 
 <!doctype html>
@@ -31,8 +40,8 @@ socialImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
 		<Header
 			title={title}
 			description={description}
-			image={socialImage.href}
-			imageAlt={photo.data.alt ?? photo.data.title}
+			image={social.image}
+			imageAlt={social.alt}
 			themeColor={photo.data.colors.ground}
 		/>
 	</head>
