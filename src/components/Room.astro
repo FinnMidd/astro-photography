@@ -15,6 +15,11 @@ const { photo, textFirst = false, lead = false } = Astro.props;
 const { data, id } = photo;
 const { width, height, tall } = await getSize(photo);
 const href = withBase(`photos/${id}/`);
+
+const PhotoLink = lead ? "a" : Fragment;
+const photoLink = lead
+    ? { href, class: "photo", tabindex: -1, "data-opens-photo": true }
+    : {};
 ---
 
 <section
@@ -23,15 +28,19 @@ const href = withBase(`photos/${id}/`);
     style={colorStyle(photo)}
     class:list={["room", tall ? "tall" : "wide", { "text-first": textFirst, lead }]}
 >
-    <Image
-        src={data.src}
-        alt={data.alt ?? data.title}
-        width={width}
-        height={height}
-        widths={[480, 800, 1200, 1600, 1920]}
-        sizes={tall ? "(min-width: 48rem) 50vw, 100vw" : "100vw"}
-        priority={lead}
-    />
+    {/* Only the lead links its photo directly: the others are covered by their button's
+        link. The keyboard skips this one, as the caption goes to the same page. */}
+    <PhotoLink {...photoLink}>
+        <Image
+            src={data.src}
+            alt={data.alt ?? data.title}
+            width={width}
+            height={height}
+            widths={[480, 800, 1200, 1600, 1920]}
+            sizes={tall ? "(min-width: 48rem) 50vw, 100vw" : "100vw"}
+            priority={lead}
+        />
+    </PhotoLink>
     <div class="text">
         {
             lead ? (
@@ -85,6 +94,11 @@ const href = withBase(`photos/${id}/`);
         display: block;
         width: 100%;
         height: auto;
+    }
+
+    /* Leaves the photo itself as the item being laid out */
+    .photo {
+        display: contents;
     }
 
     .text {
