@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1A1A1A"/>
-  <g fill="none" stroke="#FCFCFC" stroke-width="5" stroke-linejoin="round">
-    <path d="M23 19l4-6h10l4 6h8a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5z"/>
-    <circle cx="32" cy="34" r="8.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The homepage in miniature: an E in ink on orange, beside a strip of sky -->
+  <!-- Even coordinates keep the edges sharp at 16px -->
+  <path fill="#fc7c47" d="M0 0h32v32H0z"/>
+  <path fill="#1eadf0" d="M22 0h10v32H22z"/>
+  <path fill="#2b0f05" d="M4 4h14v6h-8v4h6v4h-6v4h8v6H4z"/>
 </svg>
