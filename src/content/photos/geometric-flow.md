@@ -3,6 +3,11 @@ src: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?q=80&w=1920&f
 title: "Geometric Flow"
 alt: "Golden Gate Bridge at sunset, seen from the headlands"
 category: "Architecture"
+order: 4
+featured: true
+colors:
+  ground: "#014b56"
+  ink: "#f2bc9c"
 publish_date: 2026-02-11
 status: "published"
 description: "The towers and cables of the Golden Gate Bridge drawing clean lines across an evening sky."

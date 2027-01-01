@@ -3,6 +3,11 @@ src: "https://images.unsplash.com/photo-1544269437-11b780a9d7d5?q=80&w=1920&fit=
 title: "Infinite Ascent"
 alt: "Curved orange staircase with a white balustrade against a blue sky"
 category: "Architecture"
+order: 1
+featured: true
+colors:
+  ground: "#fc7c47"
+  ink: "#2b0f05"
 publish_date: 2026-02-11
 status: "published"
 description: "A sweeping staircase climbing out of frame, set against an open sky."

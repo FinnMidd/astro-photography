@@ -1,149 +1,55 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import GalleryFilter from "../components/GalleryFilter.astro";
-import ImageCard from "../components/ImageCard.astro";
-import { ChevronDown, Mail } from "@lucide/astro";
-
-import { getPhotos } from "../utils/photos";
+import PhotoCard from "../components/PhotoCard.astro";
+import Room from "../components/Room.astro";
+import { getPhotos, getSize } from "../utils/photos";
 
 const photos = await getPhotos();
-const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
+const featured = photos.filter(({ data }) => data.featured);
+// With nothing marked as featured, show every photo large instead
+const [lead, ...others] = featured.length > 0 ? featured : photos;
+
+// Alternate sides within each shape, so neighbouring rooms never repeat a layout
+const seen = { tall: 1, wide: 0 };
+const rooms = [];
+for (const photo of others) {
+	const shape = (await getSize(photo)).tall ? "tall" : "wide";
+	rooms.push({ photo, textFirst: seen[shape]++ % 2 === 0 });
+}
 ---
 
-<Layout>
-	<!-- Hero Section -->
-	<section
-		class="h-screen flex flex-col items-center justify-center relative px-8 overflow-hidden"
-	>
-		<div
-			class="hero-bg absolute inset-0 z-0 opacity-15 blur-2xl"
-		>
-			<Image
-				src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=960&fit=max"
-				width={960}
-				height={640}
-				priority
-				class="w-full h-full object-cover"
-				alt=""
-			/>
-		</div>
-
-		<div class="relative z-10 text-center max-w-4xl">
-			<p
-				class="fade-up uppercase tracking-[0.3em] text-xs mb-6 text-secondary"
-			>
-				Capturing Moments in Between
+<Layout photo={lead} isHome>
+	<Room photo={lead} lead textFirst>
+		<h1 class="title title-tall">Ethereal Lens</h1>
+		<div class="md:mt-auto">
+			<p class="text-xl md:text-2xl leading-snug max-w-[24rem] mb-6">
+				A photography portfolio of landscapes, architecture and portraits.
 			</p>
-			<h1
-				class="font-serif text-6xl md:text-9xl mb-8 leading-tight fade-up [animation-delay:200ms]"
-			>
-				Ethereal <br /> Aesthetics
-			</h1>
-			<div class="fade-up [animation-delay:400ms]">
-				<a href="#gallery" class="btn-minimal">View Portfolio</a>
-			</div>
+			<a href="#photographs" class="button">See all photographs</a>
 		</div>
+	</Room>
 
-		<a
-			href="#gallery"
-			aria-label="Scroll to gallery"
-			class="absolute bottom-12 left-1/2 -translate-x-1/2 motion-safe:animate-bounce opacity-50 hover:opacity-100 transition-opacity"
+	{rooms.map((room) => <Room {...room} />)}
+
+	<section
+		id="photographs"
+		data-tint
+		style="--ground: #ffffff; --ink: #161616"
+		class="bg-(--ground) text-(--ink) pt-12 md:pt-20"
+	>
+		<h2
+			class="px-(--gutter) mb-8 md:mb-12 text-4xl md:text-6xl font-semibold tracking-tight"
 		>
-			<ChevronDown class="w-8 h-8" />
-		</a>
-	</section>
-
-	<!-- Gallery Section -->
-	<section id="gallery" class="py-32 px-8 md:px-16 bg-white">
-		<div class="max-w-7xl mx-auto">
-			<div
-				class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8"
-			>
-				<div class="max-w-xl">
-					<h2 class="font-serif text-4xl md:text-5xl mb-6">
-						Curated Visions
-					</h2>
-					<p class="text-secondary leading-relaxed">
-						A collection of moments captured across the globe,
-						focusing on the interplay of light, shadow, and the
-						quiet beauty of the natural world.
-					</p>
-				</div>
-				<div>
-					<GalleryFilter categories={categories} />
-				</div>
-			</div>
-
-			<div
-				id="grid-container"
-				class="columns-1 md:columns-2 lg:columns-3 gap-6 md:gap-8"
-			>
-				{
-					photos.map((photo) => (
-						<ImageCard
-							src={photo.data.src}
-							alt={photo.data.alt || photo.data.title}
-							title={photo.data.title}
-							category={photo.data.category}
-							slug={photo.id}
-						/>
-					))
-				}
-			</div>
-		</div>
-	</section>
-
-	<!-- About Section -->
-	<section id="about" class="py-32 px-8 md:px-16 bg-bg">
-		<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-			<div class="relative isolate group">
-				<div
-					class="absolute -inset-4 border border-accent -z-10 group-hover:inset-0 transition-all duration-700"
-				>
-				</div>
-				<div
-					class="h-[600px] overflow-hidden grayscale hover:grayscale-0 transition-[filter] duration-1000"
-				>
-					<Image
-						src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1600&fit=max"
-						alt="Person taking a photo on a city street at dusk"
-						inferSize
-						widths={[480, 800, 1200]}
-						sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, calc(100vw - 4rem)"
-						class="w-full h-[calc(100%+50px)] max-w-none object-cover"
-						data-parallax
-					/>
-				</div>
-			</div>
-			<div>
-				<h2 class="font-serif text-4xl md:text-5xl mb-8">
-					The Eye Behind <br /> The Lens
-				</h2>
-				<p class="text-lg text-secondary leading-relaxed mb-6 italic">
-					"Photography is the only language that can be understood
-					anywhere in the world."
-				</p>
-				<p class="text-secondary leading-relaxed mb-8">
-					Based in the rugged landscapes of the Pacific Northwest, I
-					specialize in fine art photography that explores the
-					boundary between reality and ethereal dreamscapes. My work
-					is an invitation to pause, breathe, and witness the
-					extraordinary in the seemingly ordinary.
-				</p>
-				<a
-					href="#contact"
-					class="inline-flex items-center gap-2 group"
-				>
-					<span
-						class="text-sm uppercase tracking-widest border-b border-primary pb-1 group-hover:pr-4 transition-all duration-300"
-						>Get in touch</span
-					>
-					<Mail
-						class="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300"
-					/>
-				</a>
-			</div>
-		</div>
+			All photographs
+		</h2>
+		<ul class="grid grid-cols-2 md:grid-cols-3">
+			{
+				photos.map((photo) => (
+					<li class="grid max-md:last:odd:col-span-2">
+						<PhotoCard photo={photo} />
+					</li>
+				))
+			}
+		</ul>
 	</section>
 </Layout>

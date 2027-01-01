@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import { colorStyle, getSize, type Photo } from "../utils/photos";
+import { withBase } from "../utils/url";
+
+interface Props {
+    photo: Photo;
+}
+
+const { photo } = Astro.props;
+const { data, id } = photo;
+const { width, height } = await getSize(photo);
+---
+
+<a href={withBase(`photos/${id}/`)} data-opens-photo class="swap" style={colorStyle(photo)}>
+    <Image
+        src={data.src}
+        alt={data.alt ?? data.title}
+        width={width}
+        height={height}
+        widths={[320, 480, 800]}
+        sizes="(min-width: 48rem) 30vw, 46vw"
+    />
+    <h3>{data.title}</h3>
+    <p>{data.category}</p>
+</a>
+
+<style>
+    a {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(0.75rem, 2vw, 2rem);
+    }
+
+    a :global(img) {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        margin-bottom: 1rem;
+        object-fit: contain;
+        object-position: left bottom;
+    }
+
+    h3 {
+        font-size: clamp(1.0625rem, 2vw, 1.5rem);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    a:focus-visible {
+        outline: 4px solid currentColor;
+        outline-offset: -8px;
+    }
+</style>

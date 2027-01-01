@@ -3,6 +3,11 @@ src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1920&f
 title: "Azure Horizon"
 alt: "Rowing boat on a turquoise lake surrounded by mountains"
 category: "Landscape"
+order: 2
+featured: true
+colors:
+  ground: "#5cab92"
+  ink: "#06261f"
 publish_date: 2026-02-11
 status: "published"
 description: "A lone rowing boat crossing the clear turquoise water of an alpine lake."

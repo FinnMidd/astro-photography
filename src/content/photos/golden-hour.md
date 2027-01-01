@@ -3,6 +3,10 @@ src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&f
 title: "Golden Hour"
 alt: "Sun setting over a golden field of crops"
 category: "Landscape"
+order: 7
+colors:
+  ground: "#f3b573"
+  ink: "#51330d"
 publish_date: 2026-02-11
 status: "published"
 description: "The warm light of the setting sun raking across a wide open field."

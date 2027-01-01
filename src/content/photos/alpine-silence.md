@@ -3,6 +3,11 @@ src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&f
 title: "Alpine Silence"
 alt: "River and granite cliffs in Yosemite Valley at dawn"
 category: "Landscape"
+order: 5
+featured: true
+colors:
+  ground: "#f6bca6"
+  ink: "#134d5e"
 publish_date: 2026-02-11
 status: "published"
 description: "Dawn light settling over the valley floor, with mist softening the cliffs beyond the river."

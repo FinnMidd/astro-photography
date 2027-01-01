@@ -6,9 +6,10 @@ interface Props {
     description: string;
     image: string;
     imageAlt: string;
+    themeColor: string;
 }
 
-const { title, description, image, imageAlt } = Astro.props;
+const { title, description, image, imageAlt, themeColor } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -16,13 +17,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
 <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
+<meta name="theme-color" content={themeColor} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap"
     rel="stylesheet"
 />
 

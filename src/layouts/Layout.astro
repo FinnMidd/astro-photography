@@ -3,25 +3,25 @@ import "../styles/style.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import { colorStyle, type Photo } from "../utils/photos";
 
 interface Props {
 	title?: string;
 	description?: string;
-	image?: string;
-	imageAlt?: string;
-	mainClass?: string;
+	/** Supplies the page colours and the link preview image */
+	photo: Photo;
+	isHome?: boolean;
 }
 
 const {
 	title = "Ethereal Lens | Photography Portfolio",
-	description = "A modern, sleek photography portfolio showcasing minimalistic and clean visual stories.",
-	image = "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-	imageAlt = "River and cliffs in Yosemite Valley at dawn",
-	mainClass = "",
+	description = "A photography portfolio of landscapes, architecture and portraits.",
+	photo,
+	isHome = false,
 } = Astro.props;
 
 // Unsplash crops the image to the size link previews expect
-const socialImage = new URL(image);
+const socialImage = new URL(photo.data.src);
 socialImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
 ---
 
@@ -32,28 +32,32 @@ socialImage.search = "?w=1200&h=630&fit=crop&q=80&fm=jpg";
 			title={title}
 			description={description}
 			image={socialImage.href}
-			imageAlt={imageAlt}
+			imageAlt={photo.data.alt ?? photo.data.title}
+			themeColor={photo.data.colors.ground}
 		/>
 	</head>
-	<body class="selection:bg-primary selection:text-bg">
-		<Navbar />
-		<main class={mainClass}>
+	<body style={colorStyle(photo)}>
+		<Navbar isHome={isHome} />
+		<main>
 			<slot />
 		</main>
 
 		<Footer />
 
 		<script>
-			import "../scripts/animations";
+			// Names the clicked photo, so it is the one that grows into the next page
+			document.addEventListener("click", ({ target }) => {
+				const link = (target as Element).closest("[data-opens-photo]");
+				if (!link) return;
+
+				for (const image of document.images) {
+					image.style.viewTransitionName = "";
+				}
+				const image = (
+					link.querySelector("img") ? link : link.closest("section")
+				)?.querySelector("img");
+				if (image) image.style.viewTransitionName = "photo";
+			});
 		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

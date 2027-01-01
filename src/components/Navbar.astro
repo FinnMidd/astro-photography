@@ -1,159 +1,53 @@
 ---
-import { ArrowUpRight, Camera } from "@lucide/astro";
 import { withBase } from "../utils/url";
 
-const links = [
-    { label: "Home", href: withBase() },
-    { label: "Gallery", href: withBase("#gallery") },
-    { label: "About", href: withBase("#about") },
-    { label: "Contact", href: withBase("#contact") },
-];
+interface Props {
+    isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
 ---
 
-<nav
-    aria-label="Main"
-    id="site-nav"
-    class="group/nav fixed top-0 left-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-accent/30 py-6 px-8 md:px-16 flex justify-between items-center transition-colors duration-500 data-open:text-bg data-open:border-transparent"
+<header
+    id="site-header"
+    class="sticky top-0 z-10 h-(--header) bg-(--ground) text-(--ink) px-(--gutter) flex items-center justify-between gap-4 whitespace-nowrap text-base"
 >
-    <a href={withBase()} class="flex items-center gap-2 group">
-        <Camera
-            class="w-6 h-6 group-hover:rotate-12 transition-transform duration-500"
-        />
-        <span class="font-serif text-xl tracking-tight">
-            Ethereal <span class="font-thin italic">Lens</span>
-        </span>
-    </a>
-
-    <div class="hidden md:flex items-center gap-12">
-        {links.map(({ label, href }) => <a href={href} class="nav-link">{label}</a>)}
-    </div>
-
-    <button
-        id="menu-toggle"
-        type="button"
-        class="md:hidden relative w-10 h-10 -mr-2 cursor-pointer"
-        aria-label="Menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
+    <a
+        href={withBase()}
+        aria-current={isHome ? "page" : undefined}
+        class="link link-quiet font-bold">Ethereal Lens</a
     >
-        <span
-            class="absolute left-2 top-[15px] h-0.5 w-6 bg-current transition-transform duration-500 group-data-open/nav:translate-y-1 group-data-open/nav:rotate-45"
-        ></span>
-        <span
-            class="absolute left-2 top-[23px] h-0.5 w-4 bg-current transition-all duration-500 group-data-open/nav:w-6 group-data-open/nav:-translate-y-1 group-data-open/nav:-rotate-45"
-        ></span>
-    </button>
-
-    <!-- Sits behind the logo and toggle, which stay visible while it is open -->
-    <div
-        id="mobile-menu"
-        class="mobile-menu md:hidden absolute top-0 left-0 -z-10 w-full h-dvh overflow-y-auto bg-primary text-bg flex flex-col justify-between gap-12 px-8 pt-32 pb-10"
-    >
-        <ul class="my-auto">
-            {
-                links.map(({ label, href }, i) => (
-                    <li class="border-b border-bg/15 overflow-hidden">
-                        <a
-                            href={href}
-                            style={`--i: ${i}`}
-                            class="menu-item group/link flex items-center justify-between py-5 font-serif text-5xl tracking-tight"
-                        >
-                            <span class="transition-transform duration-500 group-hover/link:translate-x-2 group-active/link:italic">
-                                {label}
-                            </span>
-                            <ArrowUpRight class="w-6 h-6 text-bg/60 transition-transform duration-500 group-hover/link:rotate-45" />
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
-
-        <p
-            style={`--i: ${links.length}`}
-            class="menu-item text-xs uppercase tracking-[0.3em] text-bg/60"
-        >
-            Capturing Moments in Between
-        </p>
-    </div>
-</nav>
-
-<style>
-    .mobile-menu {
-        visibility: hidden;
-        clip-path: inset(0 0 100% 0);
-        transition:
-            clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1),
-            visibility 0s 0.7s;
-    }
-
-    .menu-item {
-        opacity: 0;
-        transform: translateY(100%);
-        transition:
-            opacity 0.3s,
-            transform 0.3s;
-    }
-
-    /* The rows clip overflow, so draw the focus ring inside the link */
-    .menu-item:focus-visible {
-        outline-offset: -2px;
-    }
-
-    [data-open] .mobile-menu {
-        visibility: visible;
-        clip-path: inset(0);
-        transition-delay: 0s;
-    }
-
-    /* Links rise into place one after another once the panel is moving */
-    [data-open] .menu-item {
-        opacity: 1;
-        transform: none;
-        transition:
-            opacity 0.8s,
-            transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        transition-delay: calc(0.25s + var(--i) * 0.07s);
-    }
-</style>
+    <nav aria-label="Main" class="flex gap-4 sm:gap-8 font-medium">
+        <a href={withBase("#photographs")} class="link link-quiet">Photographs</a>
+        <a href="#about" class="link link-quiet">About</a>
+    </nav>
+</header>
 
 <script>
-    const nav = document.querySelector<HTMLElement>("#site-nav");
-    const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
-    const menu = document.querySelector<HTMLElement>("#mobile-menu");
+    // The header takes the colours of whichever section is directly beneath it
+    const header = document.querySelector<HTMLElement>("#site-header");
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-tint]")];
 
-    if (nav && toggle && menu) {
-        const isOpen = () => nav.hasAttribute("data-open");
+    const tint = () => {
+        if (!header) return;
+        const line = header.getBoundingClientRect().bottom + 1;
+        const section =
+            sections.findLast((s) => s.getBoundingClientRect().top <= line) ??
+            sections[0];
 
-        const setOpen = (open: boolean) => {
-            nav.toggleAttribute("data-open", open);
-            toggle.setAttribute("aria-expanded", String(open));
-            document.documentElement.style.overflow = open ? "hidden" : "";
+        for (const name of ["--ground", "--ink"]) {
+            header.style.setProperty(name, section.style.getPropertyValue(name));
+        }
 
-            // Keep keyboard and screen reader focus inside the open menu
-            for (const element of document.querySelectorAll<HTMLElement>(
-                "main, footer",
-            )) {
-                element.inert = open;
-            }
-        };
+        // Underline the menu link for the section on screen
+        for (const link of header.querySelectorAll<HTMLAnchorElement>("nav a")) {
+            const isCurrent = !!section.id && link.hash === `#${section.id}`;
+            if (isCurrent) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+        }
+    };
 
-        toggle.addEventListener("click", () => setOpen(!isOpen()));
-
-        nav.addEventListener("click", (event) => {
-            if (isOpen() && (event.target as Element).closest("a")) {
-                setOpen(false);
-            }
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && isOpen()) {
-                setOpen(false);
-                toggle.focus();
-            }
-        });
-
-        window.matchMedia("(min-width: 48rem)").addEventListener("change", () =>
-            setOpen(false),
-        );
-    }
+    addEventListener("scroll", tint, { passive: true });
+    addEventListener("resize", tint);
+    tint();
 </script>

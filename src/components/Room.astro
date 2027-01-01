@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import { colorStyle, getSize, type Photo } from "../utils/photos";
+import { withBase } from "../utils/url";
+
+interface Props {
+    photo: Photo;
+    /** Puts the text before the photo: to its left if tall, above it if wide */
+    textFirst?: boolean;
+    /** The opening room, where the slot replaces the photo's own title */
+    lead?: boolean;
+}
+
+const { photo, textFirst = false, lead = false } = Astro.props;
+const { data, id } = photo;
+const { width, height, tall } = await getSize(photo);
+const href = withBase(`photos/${id}/`);
+---
+
+<section
+    id={id}
+    data-tint
+    style={colorStyle(photo)}
+    class:list={["room", tall ? "tall" : "wide", { "text-first": textFirst, lead }]}
+>
+    <Image
+        src={data.src}
+        alt={data.alt ?? data.title}
+        width={width}
+        height={height}
+        widths={[480, 800, 1200, 1600, 1920]}
+        sizes={tall ? "(min-width: 48rem) 50vw, 100vw" : "100vw"}
+        priority={lead}
+    />
+    <div class="text">
+        {
+            lead ? (
+                <slot />
+            ) : (
+                <h2 class:list={["title", tall ? "title-tall" : "title-wide"]}>
+                    {data.title}
+                </h2>
+            )
+        }
+        <div class="caption">
+            {
+                lead ? (
+                    <p>
+                        Pictured:{" "}
+                        <a href={href} data-opens-photo class="link">
+                            {data.title}
+                        </a>
+                    </p>
+                ) : (
+                    <>
+                        <div>
+                            <p>{data.description}</p>
+                            <p>
+                                {[data.category, data.location]
+                                    .filter(Boolean)
+                                    .join(", ")}
+                            </p>
+                        </div>
+                        <a href={href} data-opens-photo class="button cover">
+                            View photograph
+                            <span class="sr-only">: {data.title}</span>
+                        </a>
+                    </>
+                )
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .room {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--ground);
+        color: var(--ink);
+    }
+
+    .room :global(img) {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .text {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem var(--gutter) 3rem;
+    }
+
+    .text-first .text {
+        order: -1;
+    }
+
+    .lead .text {
+        padding-top: 1rem;
+    }
+
+    .caption {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        max-width: 34rem;
+    }
+
+    /* The whole room opens the photo, not just the button */
+    .cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    @media (min-width: 48rem) {
+        .wide {
+            min-height: calc(100svh - var(--header));
+        }
+
+        .wide :global(img) {
+            flex: 1 1 0;
+            min-height: 24rem;
+            object-fit: cover;
+        }
+
+        .wide .text {
+            padding-block: 1.75rem 2.25rem;
+        }
+
+        .wide .caption {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+            max-width: none;
+        }
+
+        .tall {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            height: max(calc(100svh - var(--header)), 34rem);
+        }
+
+        .tall.text-first {
+            grid-template-columns: 1fr auto;
+        }
+
+        /* Keeps the photo on the outer edge if its column is wider */
+        .tall.text-first :global(img) {
+            justify-self: end;
+        }
+
+        .tall :global(img) {
+            width: auto;
+            height: 100%;
+            min-height: 0;
+            max-width: 52vw;
+            object-fit: cover;
+        }
+
+        .tall .text {
+            min-width: 0;
+            justify-content: space-between;
+            padding-block: 2.5rem;
+        }
+
+        .tall.lead .text {
+            padding-top: 1.5rem;
+        }
+
+        .tall .caption {
+            max-width: 22rem;
+        }
+    }
+</style>

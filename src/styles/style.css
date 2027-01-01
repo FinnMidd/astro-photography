@@ -1,90 +1,175 @@
 @import "tailwindcss";
 
 @theme {
-    --color-primary: #1A1A1A;
-    --color-secondary: #666666;
-    --color-accent: #E5E5E5;
-    --color-bg: #FCFCFC;
+    --font-sans: "Archivo", system-ui, sans-serif;
+}
 
-    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-    --font-serif: "Playfair Display", serif;
+:root {
+    /* Pages and sections override these with a photo's own colours */
+    --ground: #ffffff;
+    --ink: #161616;
+    --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+    --header: 3.75rem;
 }
 
 @layer base {
     :focus-visible {
-        outline: 2px solid currentColor;
+        outline: 3px solid currentColor;
         outline-offset: 4px;
     }
 
+    html {
+        scroll-padding-top: var(--header);
+    }
+
     body {
-        background-color: var(--color-bg);
-        color: var(--color-primary);
+        background-color: var(--ground);
+        color: var(--ink);
         font-family: var(--font-sans);
+        font-size: 1.0625rem;
+        line-height: 1.5;
+        text-wrap: pretty;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
 
-    h1,
-    h2,
-    h3,
-    h4 {
-        font-weight: 300;
-        letter-spacing: -0.02em;
+    ::selection {
+        background-color: var(--ink);
+        color: var(--ground);
     }
 }
 
 @layer components {
-    .nav-link {
-        @apply relative text-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-300;
+    /* Titles take their width from the photo: expanded for wide, condensed for tall */
+    .title {
+        font-weight: 600;
+        text-wrap: balance;
     }
 
-    .nav-link::after {
-        @apply content-[''] absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300;
+    .title-wide {
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+        font-stretch: 125%;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
     }
 
-    .nav-link:hover::after {
-        @apply w-full;
+    .title-tall {
+        font-size: clamp(5rem, 28vw, 11rem);
+        font-stretch: 62%;
+        letter-spacing: -0.025em;
+        line-height: 0.82;
     }
 
-    .btn-minimal {
-        @apply px-6 py-3 border border-primary text-sm uppercase tracking-widest hover:bg-primary hover:text-bg transition-all duration-500;
+    @media (min-width: 48rem) {
+        .title-wide {
+            font-size: 8.2vw;
+            white-space: nowrap;
+        }
+
+        .title-tall {
+            font-size: min(15vw, 34svh);
+        }
+    }
+
+    /* Solid in the section's own ink, so it always reads as a button */
+    .button {
+        display: inline-block;
+        padding: 0.75rem 1.25rem;
+        background-color: var(--ink);
+        color: var(--ground);
+        font-weight: 600;
+        line-height: 1.25;
+        box-shadow: inset 0 0 0 2px var(--ink);
+        transition:
+            background-color 0.15s,
+            color 0.15s;
+    }
+
+    .button:hover {
+        background-color: var(--ground);
+        color: var(--ink);
+    }
+
+    /*
+     * Underlines always move from left to right. Links in text wipe theirs out
+     * on hover and focus, and quiet links draw theirs in.
+     */
+    .link {
+        --line: 100%;
+        --line-active: 0%;
+        padding-bottom: 0.15em;
+        background: linear-gradient(currentColor, currentColor) left bottom / var(--line) 2px no-repeat;
+        transition: background-size 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* For menus, where position already says it is a link */
+    .link-quiet:not([aria-current="true"]) {
+        --line: 0%;
+        --line-active: 100%;
+        background-position: right bottom;
+    }
+
+    .link:focus-visible {
+        background-position: right bottom;
+        background-size: var(--line-active) 2px;
+    }
+
+    .link-quiet:not([aria-current="true"]):focus-visible {
+        background-position: left bottom;
+    }
+
+    /* Panels that are one big link swap their two colours */
+    .swap {
+        background-color: var(--ground);
+        color: var(--ink);
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    @media (hover: hover) {
+        .link:hover {
+            background-position: right bottom;
+            background-size: var(--line-active) 2px;
+        }
+
+        .link-quiet:not([aria-current="true"]):hover {
+            background-position: left bottom;
+        }
+
+        .swap:hover {
+            background-color: var(--ink);
+            color: var(--ground);
+        }
+    }
+
+    .swap:active {
+        background-color: var(--ink);
+        color: var(--ground);
+    }
+
+    /* High contrast modes drop background images */
+    @media (forced-colors: active) {
+        .link {
+            text-decoration: underline;
+        }
     }
 }
 
-.photo-story p + p {
-    margin-top: 1.5rem;
-}
-
-/* Hero entrance: CSS only, so the text never depends on JavaScript or images */
+/* The opened photo grows into its own page, where browsers support it */
 @media (prefers-reduced-motion: no-preference) {
-    .fade-up {
-        animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    @view-transition {
+        navigation: auto;
     }
 
-    .hero-bg {
-        animation: hero-bg 2.5s ease-out backwards;
-    }
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(1.5rem);
-    }
-}
-
-@keyframes hero-bg {
-    from {
-        opacity: 0.3;
-        transform: scale(1.1);
+    ::view-transition-group(*) {
+        animation-duration: 0.45s;
+        animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        transition-delay: 0s !important;
+    .link {
+        transition: none;
     }
 }

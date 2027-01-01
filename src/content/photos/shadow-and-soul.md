@@ -3,6 +3,11 @@ src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1920&f
 title: "Shadow & Soul"
 alt: "Studio portrait of a person in a dark top under blue and violet light"
 category: "Portrait"
+order: 3
+featured: true
+colors:
+  ground: "#a7a8e7"
+  ink: "#121e41"
 publish_date: 2026-02-11
 status: "published"
 description: "A studio portrait shaped by cool, coloured light and a direct gaze."
