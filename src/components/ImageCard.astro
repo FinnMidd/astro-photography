@@ -7,15 +7,15 @@ interface Props {
     title: string;
     category: string;
     slug: string;
-    span?: string;
 }
 
-const { src, alt, title, category, slug, span = "col-span-1" } = Astro.props;
+const { src, alt, title, category, slug } = Astro.props;
 ---
 
 <a
     href={withBase(`photos/${slug}/`)}
-    class={`reveal-image relative group block overflow-hidden bg-accent break-inside-avoid mb-6 md:mb-8`}
+    data-category={category}
+    class="reveal-image relative group block [&[hidden]]:hidden overflow-hidden bg-accent break-inside-avoid mb-6 md:mb-8"
 >
     <img
         src={src}

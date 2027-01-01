@@ -1,11 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import GalleryFilter from "../components/GalleryFilter.astro";
 import ImageCard from "../components/ImageCard.astro";
 import { ChevronDown, Mail } from "@lucide/astro";
 
 import { getPhotos } from "../utils/photos";
 
 const photos = await getPhotos();
+const categories = [...new Set(photos.map(({ data }) => data.category))].sort();
 ---
 
 <Layout>
@@ -54,7 +56,7 @@ const photos = await getPhotos();
 	<section id="gallery" class="py-32 px-8 md:px-16 bg-white">
 		<div class="max-w-7xl mx-auto">
 			<div
-				class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8"
+				class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8"
 			>
 				<div class="max-w-xl">
 					<h2 class="font-serif text-4xl md:text-5xl mb-6">
@@ -66,23 +68,8 @@ const photos = await getPhotos();
 						quiet beauty of the natural world.
 					</p>
 				</div>
-				<div class="flex gap-4">
-					<span
-						class="text-xs uppercase tracking-widest text-secondary border-b border-primary pb-1"
-						>All</span
-					>
-					<span
-						class="text-xs uppercase tracking-widest text-secondary/30 hover:text-secondary cursor-pointer pb-1 transition-colors"
-						>Landscape</span
-					>
-					<span
-						class="text-xs uppercase tracking-widest text-secondary/30 hover:text-secondary cursor-pointer pb-1 transition-colors"
-						>Architecture</span
-					>
-					<span
-						class="text-xs uppercase tracking-widest text-secondary/30 hover:text-secondary cursor-pointer pb-1 transition-colors"
-						>Nature</span
-					>
+				<div>
+					<GalleryFilter categories={categories} />
 				</div>
 			</div>
 
